@@ -28,12 +28,12 @@ class ColumnSpec:
     def __post_init__(self):
         if self.dur is not None:
             # 复刻原版 AE 双层叠加机制：
-            # 1) line_fade_dur (存放在 reveal_dur): 整列统一从 0% 平滑加深至 100% 的时长 (~0.85~1.75s)
-            # 2) char_step: 在整列淡入过程中，逐字利落蹦出，最后一个字在 t_start + dur 附近定格
-            self.reveal_dur = min(1.75, max(0.85, self.dur * 0.72))
+            # 1) line_fade_dur (存放在 reveal_dur): 整列统一从 0% 平滑加深至 100% 的时长
+            #    (若外部显式传入非默认 reveal_dur，如横排重击大字的 0.20s，则尊重显式设定)
+            if self.reveal_dur == 0.24:
+                self.reveal_dur = min(1.75, max(0.85, self.dur * 0.72))
             n = len(self.text)
             if n > 1:
-                # 最后一个字留 0.12s 定格余量，确保唱完时刻刚好蹦完定格
                 span = max(0.25, self.dur - 0.12)
                 self.char_step = span / (n - 1)
             else:
@@ -76,14 +76,14 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 2: Title Card (00:40.0 – 00:55.2) — 实测原版: 40s~42.5s 淡入, 53s~55.2s 淡出
+    # Page 2: Title Card (00:40.0 – 00:55.0) — 实测原版: 40s~42.5s 淡入, 52s~55s 3.0秒淡出
     # =========================================================================
     pages.append(PageSpec(
         name="title",
         t_start=40.0,
-        t_end=55.2,
+        t_end=55.0,
         zoom_rate=0.008,
-        fade_out=2.2,
+        fade_out=3.0,
         columns=[
             ColumnSpec("那个夏日已然饱和。", 40.0, 0.500, 0.315, size=40, dur=None, reveal_dur=2.5, scramble=False),
         ],
@@ -110,14 +110,14 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 4: Pre-Chorus 1 (01:16.8 – 01:43.0)
+    # Page 4: Pre-Chorus 1 (01:16.8 – 01:43.75) — 实测原版: 102.5s~103.75s 1.25秒淡出
     # =========================================================================
     pages.append(PageSpec(
         name="prechorus1",
         t_start=76.8,
-        t_end=103.0,
+        t_end=103.75,
         zoom_rate=0.021,
-        fade_out=0.60,
+        fade_out=1.25,
         columns=[
             ColumnSpec("带上钱包，带上小刀，", 76.95, 0.720, 0.145, size=48, dur=2.35),
             ColumnSpec("掌机和游戏也一并塞进包里，", 79.65, 0.275, 0.145, size=46, dur=2.45),
@@ -152,14 +152,14 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 6: Chorus 1B (02:05.3 – 02:14.8)
+    # Page 6: Chorus 1B (02:05.3 – 02:15.5) — 实测原版: 131.75s~135.5s 3.75秒柔和淡出
     # =========================================================================
     pages.append(PageSpec(
         name="chorus1b",
         t_start=125.30,
-        t_end=134.8,
+        t_end=135.50,
         zoom_rate=0.022,
-        fade_out=1.20,
+        fade_out=3.75,
         columns=[
             ColumnSpec("你什么错都没有，", 125.35, 0.560, 0.185, size=54, dur=1.95, ink="deep"),
             ColumnSpec("你什么错都没有。", 127.50, 0.440, 0.275, size=54, dur=2.35, ink="deep"),
@@ -236,9 +236,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="prechorus2c",
         t_start=177.75,
-        t_end=193.6,
+        t_end=194.5,
         zoom_rate=0.020,
-        fade_out=0.85,
+        fade_out=1.50,
         columns=[
             ColumnSpec("额头上的汗也好，掉落的眼镜也好，", 177.80, 0.720, 0.140, size=42, dur=2.40),
             ColumnSpec("「事到如今都无所谓了。", 180.50, 0.555, 0.190, size=46, dur=2.25),
@@ -269,15 +269,15 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 14: Chorus 2B (03:35.15 – 03:55.5) — 极慢拉远渐隐跨越吉他间奏
+    # Page 14: Chorus 2B (03:35.15 – 03:55.5) — 实测原版: 231.75s~235.5s 3.75秒淡出
     # =========================================================================
     pages.append(PageSpec(
         name="chorus2b",
         t_start=215.15,
         t_end=235.5,
         zoom_rate=0.017,
-        fade_out=6.5,
-        linear_fade=True,
+        fade_out=3.75,
+        linear_fade=False,
         columns=[
             ColumnSpec("自己什么错都没有，", 215.20, 0.560, 0.185, size=52, dur=2.25, ink="deep"),
             ColumnSpec("谁肯定都是这么想的。」", 217.70, 0.440, 0.265, size=52, dur=2.80, ink="deep"),
@@ -285,14 +285,14 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 15: Bridge A (03:56.3 – 04:06.15)
+    # Page 15: Bridge A (03:56.3 – 04:06.75) — 实测原版: 245.75s~246.75s 1.0秒淡出
     # =========================================================================
     pages.append(PageSpec(
         name="bridge_a",
         t_start=236.30,
-        t_end=246.15,
+        t_end=246.75,
         zoom_rate=0.022,
-        fade_out=0.30,
+        fade_out=1.00,
         columns=[
             ColumnSpec("向着漫无目的彷徨着的蝉群，", 236.35, 0.695, 0.115, size=46, dur=2.30),
             ColumnSpec("向着连水也喝光、摇晃起来的视野，", 238.90, 0.565, 0.105, size=44, dur=2.50),
@@ -302,14 +302,14 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 16: Bridge B (04:06.15 – 04:14.85)
+    # Page 16: Bridge B (04:06.15 – 04:16.2) — 与横排大字交叉叠化淡出
     # =========================================================================
     pages.append(PageSpec(
         name="bridge_b",
         t_start=246.15,
-        t_end=254.85,
+        t_end=256.20,
         zoom_rate=0.022,
-        fade_out=0.35,
+        fade_out=1.20,
         columns=[
             ColumnSpec("直到你突然掏出了小刀。", 246.20, 0.500, 0.145, size=56, dur=1.75, ink="deep"),
             ColumnSpec("「因为你一直陪在身边，", 248.15, 0.665, 0.155, size=48, dur=2.25),
@@ -320,25 +320,27 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 17: Horizontal Climax (04:14.8 – 04:20.8) — 实测原版: 259s~260.8s 淡出进入死寂
+    # Page 17: Horizontal Climax (04:15.0 – 04:20.8) — 实测原版电影级重击：
+    # 超大号 155px 撑爆屏幕 + 0.20s 瞬间满墨压入 + zoom_rate=0.135 剧烈拉远抽离 + 2.3s 消散
     # =========================================================================
     pages.append(PageSpec(
         name="bridge_horizontal",
-        t_start=254.80,
-        t_end=260.8,
-        zoom_rate=-0.010,
-        fade_out=1.6,
+        t_start=254.95,
+        t_end=260.80,
+        zoom_rate=0.135,
+        fade_out=2.30,
         columns=[
             ColumnSpec(
                 "「死掉的人只有我就够了」",
-                254.85,
+                255.00,
                 0.500,
                 0.500,
-                size=72,
-                dur=3.30,
+                size=185,
+                dur=2.95,
+                reveal_dur=0.22,
                 ink="deep",
                 orientation="horizontal",
-                letter_spacing=0.20,
+                letter_spacing=0.08,
             ),
         ],
     ))
@@ -348,14 +350,14 @@ def build_pages() -> List[PageSpec]:
     # =========================================================================
 
     # =========================================================================
-    # Page 18: Breakdown (04:27.4 – 04:43.8) — 实测原版: 0.4s 利落整页齐出, 0.8s 利落淡出
+    # Page 18: Breakdown (04:27.4 – 04:44.0) — 实测原版: 0.45s 利落齐出, 280.5s~284s 3.5秒缓缓淡出
     # =========================================================================
     pages.append(PageSpec(
         name="breakdown",
         t_start=267.40,
-        t_end=283.80,
+        t_end=284.00,
         zoom_rate=0.019,
-        fade_out=0.75,
+        fade_out=3.50,
         columns=[
             ColumnSpec("然后，你划开了自己的脖子。", 267.45, 0.675, 0.165, size=40, dur=None, reveal_dur=0.45, scramble=False),
             ColumnSpec("宛如某部电影里的一个场景。", 267.45, 0.605, 0.185, size=40, dur=None, reveal_dur=0.45, scramble=False),
@@ -388,14 +390,14 @@ def build_pages() -> List[PageSpec]:
     ))
 
     # =========================================================================
-    # Page 20: Final Chorus B (05:04.0 – 05:22.65)
+    # Page 20: Final Chorus B (05:04.0 – 05:23.75) — 实测原版: 322.75s~323.75s 1.0秒淡出
     # =========================================================================
     pages.append(PageSpec(
         name="final_chorus_b",
         t_start=304.00,
-        t_end=322.65,
+        t_end=323.75,
         zoom_rate=0.025,
-        fade_out=0.45,
+        fade_out=1.00,
         columns=[
             ColumnSpec("在九月末打了个喷嚏，", 304.05, 0.560, 0.125, size=56, dur=2.25, ink="deep"),
             ColumnSpec("六月的气味又一次重演。", 306.55, 0.380, 0.165, size=54, dur=2.35),
