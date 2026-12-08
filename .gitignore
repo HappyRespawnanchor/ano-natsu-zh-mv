@@ -1,0 +1,43 @@
+# 受版权保护的音频与视频成品（请用户自行准备音频并在本地渲染）
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.aac
+*.opus
+*.mp4
+*.mkv
+*.mov
+*.webm
+
+# 原版 MV 参考素材与分析缓存
+ref_frames/
+ref_dense/
+ref_fine/
+ref_reveal_study/
+ref_*.jpg
+ref_*.png
+rms.npy
+netease_lyric.json
+lxgw_release.json
+
+# 本地预览图、字体对比图与渲染临时分段
+preview/
+preview_*/
+tmp_chunks*/
+font_compare.png
+lxgw_compare.png
+
+# 字体二进制文件体积较大，请按 README 指引自行下载（默认忽略）
+fonts/*.ttf
+fonts/*.otf
+fonts/*.ttc
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
