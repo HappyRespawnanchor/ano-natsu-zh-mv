@@ -27,11 +27,14 @@ class ColumnSpec:
 
     def __post_init__(self):
         if self.dur is not None:
-            # 复刻原版 AE 宽羽化渐变波 (Smooth Opacity Ramp)
-            self.reveal_dur = min(0.95, max(0.45, self.dur * 0.42))
+            # 复刻原版 AE 双层叠加机制：
+            # 1) line_fade_dur (存放在 reveal_dur): 整列统一从 0% 平滑加深至 100% 的时长 (~0.85~1.75s)
+            # 2) char_step: 在整列淡入过程中，逐字利落蹦出，最后一个字在 t_start + dur 附近定格
+            self.reveal_dur = min(1.75, max(0.85, self.dur * 0.72))
             n = len(self.text)
             if n > 1:
-                span = max(0.20, self.dur - self.reveal_dur)
+                # 最后一个字留 0.12s 定格余量，确保唱完时刻刚好蹦完定格
+                span = max(0.25, self.dur - 0.12)
                 self.char_step = span / (n - 1)
             else:
                 self.char_step = 0.0

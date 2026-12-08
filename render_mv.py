@@ -123,11 +123,21 @@ def render_column_strip(
     if n == 0 or t < col.t_start:
         return None, 0.0, 0.0, False
 
-    last_done_t = col.t_start + (n - 1) * col.char_step + col.reveal_dur
-    is_fully_settled = t >= last_done_t
+    # 双层动画全部完成条件: 整列统一淡入完成 且 最后一个字已蹦出定格
+    char_pop_dur = 0.06
+    scramble_dur = 0.11
+    line_done_t = col.t_start + col.reveal_dur
+    last_char_done_t = col.t_start + (n - 1) * col.char_step + max(char_pop_dur, scramble_dur)
+    is_fully_settled = t >= max(line_done_t, last_char_done_t)
     if is_fully_settled and col_id in settled_cache:
         im, ax, ay = settled_cache[col_id]
         return im, ax, ay, True
+
+    # 动画层 1: 整列统一平滑渐入透明度 (Layer Opacity)
+    p_line = min(1.0, max(0.0, (t - col.t_start) / max(1e-4, col.reveal_dur)))
+    line_alpha = p_line * p_line * (3.0 - 2.0 * p_line)
+    if line_alpha <= 0.002:
+        return None, 0.0, 0.0, False
 
     px = int(round(col.size * SUPERSAMPLE))
     font = get_font(font_path, px)
@@ -147,20 +157,20 @@ def render_column_strip(
         any_vis = False
         for i, ch in enumerate(text):
             u = (i / (n - 1)) if n > 1 else 0.0
-            t_ch = col.t_start + wave_span * (u ** 1.08)
+            t_ch = col.t_start + wave_span * (u ** 1.05) if col.char_step > 0 else col.t_start
             dt = t - t_ch
             if dt <= 0.0 or ch in (" ", "　"):
                 continue
 
             any_vis = True
-            p = min(1.0, dt / max(1e-4, col.reveal_dur))
-            alpha = p * p * (3.0 - 2.0 * p)
-            a_byte = int(round(alpha * 255))
+            # 动画层 2: 单字利落蹦出 (0.06s 微柔化到位) × 整列统一透明度
+            char_alpha = 1.0 if col.char_step == 0 else min(1.0, dt / char_pop_dur)
+            a_byte = int(round(line_alpha * char_alpha * 255))
             if a_byte <= 0:
                 continue
 
-            if col.scramble and ch not in NO_SCRAMBLE_CHARS and dt < 0.14:
-                step_idx = int(dt / 0.07)
+            if col.scramble and col.char_step > 0 and ch not in NO_SCRAMBLE_CHARS and dt < scramble_dur:
+                step_idx = int(dt / 0.055)
                 disp_ch = pick_scramble_char(col_id, i, step_idx)
             else:
                 disp_ch = VERT_MAP.get(ch, ch)
@@ -200,20 +210,19 @@ def render_column_strip(
         any_vis = False
         for i, ch in enumerate(text):
             u = (i / (n - 1)) if n > 1 else 0.0
-            t_ch = col.t_start + wave_span * (u ** 1.08)
+            t_ch = col.t_start + wave_span * (u ** 1.05) if col.char_step > 0 else col.t_start
             dt = t - t_ch
             if dt <= 0.0 or ch in (" ", "　"):
                 continue
 
             any_vis = True
-            p = min(1.0, dt / max(1e-4, col.reveal_dur))
-            alpha = p * p * (3.0 - 2.0 * p)
-            a_byte = int(round(alpha * 255))
+            char_alpha = 1.0 if col.char_step == 0 else min(1.0, dt / char_pop_dur)
+            a_byte = int(round(line_alpha * char_alpha * 255))
             if a_byte <= 0:
                 continue
 
-            if col.scramble and ch not in NO_SCRAMBLE_CHARS and dt < 0.14:
-                step_idx = int(dt / 0.07)
+            if col.scramble and col.char_step > 0 and ch not in NO_SCRAMBLE_CHARS and dt < scramble_dur:
+                step_idx = int(dt / 0.055)
                 disp_ch = pick_scramble_char(col_id, i, step_idx)
             else:
                 disp_ch = ch
