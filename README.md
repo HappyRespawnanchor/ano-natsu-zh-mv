@@ -33,10 +33,10 @@ pip install -r requirements.txt
 
 ### 2. 下载推荐字体
 
-本项目默认使用免费开源可商用字体 **霞鹜文楷 GB Light**（SIL OFL 1.1）：
+本项目默认使用免费开源可商用字体 **霞鹜文楷 GB Regular**（SIL OFL 1.1）：
 
-1. 前往 [lxgw/LxgwWenkaiGB Releases](https://github.com/lxgw/LxgwWenkaiGB/releases) 下载 `LXGWWenKaiGB-Light.ttf`；
-2. 将字体放置于项目目录下：`./fonts/LXGWWenKaiGB-Light.ttf`（或运行时通过 `--font` 指定任意本机字体）。
+1. 前往 [lxgw/LxgwWenkaiGB Releases](https://github.com/lxgw/LxgwWenkaiGB/releases) 下载 `LXGWWenKaiGB-Regular.ttf`；
+2. 将字体放置于项目目录下：`./fonts/LXGWWenKaiGB-Regular.ttf`（或运行时通过 `--font` 指定任意本机字体）。
 
 ### 3. 准备音频文件（需自备）
 
@@ -61,7 +61,7 @@ python3 render_mv.py --audio ./audio.mp3 --fps 60 --workers 12
 | 参数 | 默认值 | 说明 |
 | :--- | :--- | :--- |
 | `--audio` | `./audio.mp3` | 原曲音频路径 |
-| `--font` | `./fonts/LXGWWenKaiGB-Light.ttf` | 渲染字体路径 |
+| `--font` | `./fonts/LXGWWenKaiGB-Regular.ttf` | 渲染字体路径 |
 | `--output` | `./那个夏日已然饱和_简体中文MV.mp4` | 输出 MP4 路径 |
 | `--fps` | `60` | 输出帧率（可改为 `30` 以进一步加快渲染） |
 | `--workers` | `CPU核心数 - 2` | 多进程并行渲染数 |

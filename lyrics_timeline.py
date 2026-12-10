@@ -136,9 +136,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="chorus1a",
         t_start=103.3,
-        t_end=125.35,
+        t_end=126.10,
         zoom_rate=0.028,
-        fade_out=0.40,
+        fade_out=1.15,
         columns=[
             ColumnSpec("于是我们逃了出来。", 103.40, 0.500, 0.110, size=62, dur=2.30, ink="deep"),
             ColumnSpec("从这狭小无比的世界里。", 106.00, 0.725, 0.135, size=52, dur=2.65),
@@ -171,14 +171,14 @@ def build_pages() -> List[PageSpec]:
     # =========================================================================
 
     # =========================================================================
-    # Page 7–12: Verse 2 & Pre-Chorus 2 (02:26.0 – 03:13.6)
+    # Page 7–12: Verse 2 & Pre-Chorus 2 (02:26.0 – 03:14.5) — 交错慢淡出，还原原版多列留白共存感
     # =========================================================================
     pages.append(PageSpec(
         name="verse2a",
         t_start=146.0,
-        t_end=150.85,
+        t_end=153.80,
         zoom_rate=0.018,
-        fade_out=0.45,
+        fade_out=2.60,
         columns=[
             ColumnSpec("到头来，我们都未曾被任何人爱过。", 146.10, 0.500, 0.115, size=44, dur=4.10),
         ],
@@ -187,9 +187,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="verse2b",
         t_start=150.75,
-        t_end=156.85,
+        t_end=160.20,
         zoom_rate=0.018,
-        fade_out=0.45,
+        fade_out=2.80,
         columns=[
             ColumnSpec("因为这样讨厌的共同点，", 150.80, 0.615, 0.165, size=44, dur=2.35),
             ColumnSpec("我们轻易地就相信了彼此。", 153.45, 0.390, 0.255, size=44, dur=2.95),
@@ -199,9 +199,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="verse2c",
         t_start=156.75,
-        t_end=167.35,
+        t_end=170.50,
         zoom_rate=0.018,
-        fade_out=0.45,
+        fade_out=2.80,
         columns=[
             ColumnSpec("握住你的手时，微弱的颤抖已然消失，", 156.80, 0.665, 0.105, size=42, dur=4.85),
             ColumnSpec("不被任何人束缚的二人，", 162.05, 0.395, 0.185, size=44, dur=2.05),
@@ -212,9 +212,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="prechorus2a",
         t_start=167.20,
-        t_end=172.75,
+        t_end=175.80,
         zoom_rate=0.018,
-        fade_out=0.45,
+        fade_out=2.60,
         columns=[
             ColumnSpec("偷了钱，两个人一起逃亡，", 167.25, 0.595, 0.175, size=44, dur=2.35),
             ColumnSpec("仿佛哪里都能去得了。", 169.95, 0.415, 0.245, size=44, dur=2.40),
@@ -224,9 +224,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="prechorus2b",
         t_start=172.60,
-        t_end=177.90,
+        t_end=181.20,
         zoom_rate=0.018,
-        fade_out=0.45,
+        fade_out=2.60,
         columns=[
             ColumnSpec("事到如今，我们之间", 172.65, 0.605, 0.185, size=44, dur=2.60),
             ColumnSpec("已经没有什么好害怕的了。", 175.60, 0.405, 0.245, size=44, dur=2.00),
@@ -238,7 +238,7 @@ def build_pages() -> List[PageSpec]:
         t_start=177.75,
         t_end=194.5,
         zoom_rate=0.020,
-        fade_out=1.50,
+        fade_out=2.00,
         columns=[
             ColumnSpec("额头上的汗也好，掉落的眼镜也好，", 177.80, 0.720, 0.140, size=42, dur=2.40),
             ColumnSpec("「事到如今都无所谓了。", 180.50, 0.555, 0.190, size=46, dur=2.25),
@@ -253,9 +253,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="chorus2a",
         t_start=193.80,
-        t_end=215.20,
+        t_end=215.95,
         zoom_rate=0.025,
-        fade_out=0.40,
+        fade_out=1.10,
         columns=[
             ColumnSpec("「若是梦中那个温柔的、", 193.85, 0.735, 0.135, size=46, dur=2.00),
             ColumnSpec("被所有人喜爱着的主人公，", 196.05, 0.625, 0.135, size=44, dur=2.80),
@@ -374,9 +374,9 @@ def build_pages() -> List[PageSpec]:
     pages.append(PageSpec(
         name="final_chorus_a",
         t_start=283.40,
-        t_end=304.05,
+        t_end=304.80,
         zoom_rate=0.027,
-        fade_out=0.45,
+        fade_out=1.15,
         columns=[
             ColumnSpec("然后时间逐渐流逝，", 283.45, 0.500, 0.125, size=62, dur=1.80, ink="deep"),
             ColumnSpec("只是炎热的夏日一天天过去。", 285.15, 0.675, 0.125, size=48, dur=2.70),

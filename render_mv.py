@@ -29,18 +29,20 @@ from lyrics_timeline import ColumnSpec, PageSpec, build_pages
 # =============================================================================
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_AUDIO = os.path.join(PROJECT_DIR, "audio.mp3")
-DEFAULT_FONT = os.path.join(PROJECT_DIR, "fonts", "LXGWWenKaiGB-Light.ttf")
+DEFAULT_FONT = os.path.join(PROJECT_DIR, "fonts", "LXGWWenKaiGB-Regular.ttf")
 DEFAULT_OUTPUT = os.path.join(PROJECT_DIR, "那个夏日已然饱和_简体中文MV.mp4")
 
 WIDTH = 1920
 HEIGHT = 1080
 DURATION = 385.0
 
-# 温润橄榄灰褐墨色 (无阴影、无描边)
-INK_COLORS = {
-    "normal": (122, 120, 88),
-    "deep": (102, 100, 74),
-    "soft": (142, 140, 108),
+# 原版实测半透明中性灰墨色: 纯中性灰叠加在淡柠檬黄底图上，底色自然透入笔画
+# (常规 46% 对应原版字芯 RGB≈156,156,144; 强调大字 56% 对应 RGB≈134,134,125)
+INK_RGB = (40, 40, 38)
+INK_MAX_ALPHA = {
+    "normal": 0.46,
+    "deep": 0.56,
+    "soft": 0.38,
 }
 
 # 中文竖排标点映射与微调
@@ -124,8 +126,8 @@ def render_column_strip(
         return None, 0.0, 0.0, False
 
     # 双层动画全部完成条件: 整列统一淡入完成 且 最后一个字已蹦出定格
-    char_pop_dur = 0.06
-    scramble_dur = 0.11
+    char_pop_dur = 0.18
+    scramble_dur = 0.12
     line_done_t = col.t_start + col.reveal_dur
     last_char_done_t = col.t_start + (n - 1) * col.char_step + max(char_pop_dur, scramble_dur)
     is_fully_settled = t >= max(line_done_t, last_char_done_t)
@@ -141,7 +143,8 @@ def render_column_strip(
 
     px = int(round(col.size * SUPERSAMPLE))
     font = get_font(font_path, px)
-    rgb = INK_COLORS.get(col.ink, INK_COLORS["normal"])
+    rgb = INK_RGB
+    max_alpha = INK_MAX_ALPHA.get(col.ink, INK_MAX_ALPHA["normal"])
     step = px * (1.0 + col.letter_spacing)
     pad = int(round(px * 0.65))
     wave_span = (n - 1) * col.char_step
@@ -163,9 +166,9 @@ def render_column_strip(
                 continue
 
             any_vis = True
-            # 动画层 2: 单字利落蹦出 (0.06s 微柔化到位) × 整列统一透明度
+            # 动画层 2: 单字柔和蹦出 (0.18s) × 整列统一透明度 × 半透明灰墨上限
             char_alpha = 1.0 if col.char_step == 0 else min(1.0, dt / char_pop_dur)
-            a_byte = int(round(line_alpha * char_alpha * 255))
+            a_byte = int(round(line_alpha * char_alpha * max_alpha * 255))
             if a_byte <= 0:
                 continue
 
@@ -217,7 +220,7 @@ def render_column_strip(
 
             any_vis = True
             char_alpha = 1.0 if col.char_step == 0 else min(1.0, dt / char_pop_dur)
-            a_byte = int(round(line_alpha * char_alpha * 255))
+            a_byte = int(round(line_alpha * char_alpha * max_alpha * 255))
             if a_byte <= 0:
                 continue
 
@@ -479,7 +482,7 @@ def main():
     if not os.path.isfile(args.font):
         print(
             f"[错误] 未找到字体文件: {args.font}\n"
-            "请下载免费开源字体「霞鹜文楷 GB Light」并放置于 ./fonts/LXGWWenKaiGB-Light.ttf，"
+            "请下载免费开源字体「霞鹜文楷 GB Regular」并放置于 ./fonts/LXGWWenKaiGB-Regular.ttf，"
             "或通过 --font 指定本机字体路径。\n"
             "下载地址: https://github.com/lxgw/LxgwWenkaiGB/releases",
             file=sys.stderr,
